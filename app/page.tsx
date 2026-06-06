@@ -411,10 +411,9 @@ export default function Home() {
           <p className="text-sm md:text-base text-[var(--text-secondary)] max-w-md mx-auto">
             A premium browser-native Text to Speech tool. Simple, fast, and secure.
           </p>
-          <br></br>
           <p className="text-sm md:text-base text-[var(--text-secondary)] max-w-md mx-auto">
-            We recommend you to use Microsoft Edge or Google Chrome for the best experience, as they have the most robust support for Web Speech APIs and a wider selection of high-quality voices. Firefox , Brave and Safari also support basic functionality but may have limited voice options and features.
-          </p>
+  For the best experience, use Chrome or Edge. Firefox, Brave, and Safari support basic features but may have limited voice options.
+</p>
         </header>
 
         {/* Hidden canvas for video generation */}
