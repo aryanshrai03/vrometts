@@ -1,36 +1,191 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+![VromeTTS Banner](./assests/banner.png)
 
-## Getting Started
+<div align="center">
 
-First, run the development server:
+### [vrometts.vercel.app](https://vrometts.vercel.app/)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+</div>
+
+# 🎙️ VromeTTS - Advanced Text-to-Speech Platform
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.2.7-black?style=flat-square&logo=next.js)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19.2.4-61DAFB?style=flat-square&logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-aryanshrai03%2Fvrometts-181717?style=flat-square&logo=github)](https://github.com/aryanshrai03/vrometts)
+
+> 🚀 A cutting-edge, full-featured text-to-speech application with ambient soundscapes, real-time waveform visualization, and multi-format audio recording capabilities.
+
+## ✨ Features
+
+- 🎵 **Advanced Text-to-Speech** - Multiple voices with adjustable rate, pitch, and volume
+- 🎧 **Ambient Soundscapes** - Immersive background ambience with independent volume control
+- 📊 **Real-time Waveform** - Visual representation of audio playback
+- 🎬 **Multi-Format Recording** - Export as WAV, MP3, WebM, MP4, or MKV
+- 📜 **History Management** - Keep track of previous speech sessions
+- 🌙 **Dark/Light Theme** - Comfortable viewing in any lighting condition
+- ⚡ **Smooth Controls** - Play, pause, resume, and stop functionality
+- 🎨 **Beautiful UI** - Modern design with animated background orbs
+
+## 🛠️ Tech Stack
+
+- **Frontend Framework**: Next.js 16.2.7 with App Router
+- **UI Library**: React 19.2.4 with TypeScript
+- **Styling**: Tailwind CSS 4 + PostCSS
+- **Audio Processing**: Web Audio API
+- **Code Quality**: ESLint + TypeScript
+
+## 📦 Installation
+
+### Prerequisites
+- Node.js 18+ 
+- npm, yarn, pnpm, or bun
+
+### Quick Start
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/aryanshrai03/vrometts.git
+   cd vrometts
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   # or
+   bun install
+   ```
+
+3. **Run the development server**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   # or
+   pnpm dev
+   # or
+   bun dev
+   ```
+
+4. **Open in browser**
+   Navigate to [http://localhost:3000](http://localhost:3000) and start converting text to speech!
+
+## 🚀 Usage
+
+### Basic Text-to-Speech
+1. Enter your text in the input field
+2. Select a voice from the available options
+3. Adjust rate, pitch, and volume to your preference
+4. Click speak to generate audio
+
+### Add Ambient Soundscapes
+- Select from various ambience types using the ambient controls
+- Adjust the ambient volume independently
+- Enhance your listening experience
+
+### Record Audio
+1. Speak the text
+2. Select your desired output format
+3. Click record to capture the audio
+4. Download the file in your preferred format
+
+### View History
+- All previous sessions are automatically saved
+- Click on any history item to replay or re-record
+
+## 📁 Project Structure
+
+```
+vrometts/
+├── app/
+│   ├── components/          # React components
+│   │   ├── BackgroundOrbs.tsx
+│   │   └── Waveform.tsx
+│   ├── hooks/              # Custom React hooks
+│   │   ├── useAmbientSynth.ts
+│   │   └── useSpeechSynthesis.ts
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+├── assests/
+│   └── banner.png
+├── public/                 # Static files
+├── package.json
+├── tsconfig.json
+├── next.config.ts
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔧 Available Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Development
+npm run dev              # Start dev server
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Production
+npm run build            # Build for production
+npm start                # Start production server
 
-## Learn More
+# Code Quality
+npm run lint             # Run ESLint
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🎯 Roadmap
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [ ] Cloud storage integration
+- [ ] Voice training and custom voices
+- [ ] Advanced audio effects
+- [ ] API endpoint for external integrations
+- [ ] Mobile app support
+- [ ] Batch processing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📖 Learn More
 
-## Deploy on Vercel
+- [Next.js Documentation](https://nextjs.org/docs) - Learn about Next.js features
+- [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) - Master audio processing
+- [Speech Synthesis API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) - TTS documentation
+- [React Documentation](https://react.dev) - React concepts and patterns
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚀 Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Deploy on Vercel (Recommended)
+
+The easiest way to deploy VromeTTS is using [Vercel](https://vercel.com/new):
+
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Vercel will automatically detect Next.js and configure the build
+4. Your app will be live!
+
+[Deploy Now →](https://vercel.com/new)
+
+### Other Deployment Options
+
+- **Netlify**: Full Next.js support with serverless functions
+- **Docker**: Containerize and deploy anywhere
+- **Self-hosted**: Deploy on your own server with Node.js
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [GitHub repository](https://github.com/aryanshrai03/vrometts).
+
+## ⭐ Show Your Support
+
+If you like this project, please give it a star on GitHub! ⭐
+
+---
+
+<div align="center">
+
+**[Visit Repository](https://github.com/aryanshrai03/vrometts)** • **[Report Issues](https://github.com/aryanshrai03/vrometts/issues)** • **[Star us!](https://github.com/aryanshrai03/vrometts)**
+
+</div>
