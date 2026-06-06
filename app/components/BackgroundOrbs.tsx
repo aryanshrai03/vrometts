@@ -3,21 +3,21 @@
 const orbs = [
   {
     size: 500,
-    color: "rgba(124, 92, 252, 0.2)",
+    color: "var(--orb-color-1)",
     top: "-10%",
     left: "-10%",
     animationDuration: "20s",
   },
   {
     size: 400,
-    color: "rgba(192, 132, 252, 0.15)",
+    color: "var(--orb-color-2)",
     top: "60%",
     right: "-8%",
     animationDuration: "25s",
   },
   {
     size: 300,
-    color: "rgba(244, 114, 182, 0.12)",
+    color: "var(--orb-color-3)",
     bottom: "-5%",
     left: "30%",
     animationDuration: "22s",

@@ -155,7 +155,16 @@ export default function Home() {
     let frames = 0;
     const draw = () => {
       frames++;
-      ctx.fillStyle = "#06060e"; // Dark theme bg
+      const isLightTheme = theme === "light";
+      const bgColor = isLightTheme ? "#faf9f7" : "#0c0c0f";
+      const glowColor = isLightTheme ? "rgba(67, 56, 202, 0.15)" : "rgba(232, 168, 56, 0.15)";
+      const glowEndColor = isLightTheme ? "rgba(250, 249, 247, 0)" : "rgba(12, 12, 15, 0)";
+      const textTitleColor = isLightTheme ? "#111111" : "#eae8e4";
+      const textSubColor = isLightTheme ? "#57534e" : "#8a8780";
+      const barColor = isLightTheme ? "#4338ca" : "#e8a838";
+      const textFooterColor = isLightTheme ? "#a8a29e" : "#5a5752";
+
+      ctx.fillStyle = bgColor;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Draw background glow
@@ -167,19 +176,19 @@ export default function Home() {
         canvas.height / 2,
         canvas.width / 2
       );
-      grad.addColorStop(0, "rgba(124, 92, 252, 0.2)");
-      grad.addColorStop(1, "rgba(6, 6, 14, 0)");
+      grad.addColorStop(0, glowColor);
+      grad.addColorStop(1, glowEndColor);
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Draw text info
-      ctx.fillStyle = "#e8e8f0";
+      ctx.fillStyle = textTitleColor;
       ctx.font = "bold 24px Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("VromeTTS Speech Render", canvas.width / 2, 80);
 
       ctx.font = "14px JetBrains Mono, monospace";
-      ctx.fillStyle = "#8888a8";
+      ctx.fillStyle = textSubColor;
       ctx.fillText(`Voice: ${selectedVoiceName || "System Default"}`, canvas.width / 2, 110);
       ctx.fillText(`Ambient Track: ${activeType.toUpperCase()}`, canvas.width / 2, 130);
 
@@ -189,7 +198,7 @@ export default function Home() {
       const spacing = 4;
       const startX = (canvas.width - (barCount * (barWidth + spacing))) / 2;
 
-      ctx.fillStyle = "#7c5cfc";
+      ctx.fillStyle = barColor;
       for (let i = 0; i < barCount; i++) {
         const height = Math.abs(Math.sin(frames * 0.05 + i * 0.15)) * 80 + 10;
         const x = startX + i * (barWidth + spacing);
@@ -202,7 +211,7 @@ export default function Home() {
       }
 
       // Draw footer logo
-      ctx.fillStyle = "#55556a";
+      ctx.fillStyle = textFooterColor;
       ctx.font = "12px sans-serif";
       ctx.fillText("Client-side direct render. Secure & local.", canvas.width / 2, canvas.height - 40);
 
@@ -356,7 +365,7 @@ export default function Home() {
   const isOverLimit = text.length > charLimit;
 
   return (
-    <div className={`relative min-h-screen flex flex-col items-center justify-between px-4 py-8 md:py-12 overflow-hidden transition-colors duration-500 bg-[#06060e] text-[#e8e8f0] ${theme === "light" ? "theme-light" : ""}`}>
+    <div className={`relative min-h-screen flex flex-col items-center justify-between px-4 py-8 md:py-12 overflow-hidden transition-all duration-300 bg-[var(--background)] text-[var(--foreground)] ${theme === "light" ? "theme-light" : ""}`}>
       {/* Visual background elements */}
       <BackgroundOrbs />
 
@@ -383,9 +392,9 @@ export default function Home() {
             </button>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-violet-300">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--surface-1)] border border-[var(--card-border)] backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-[var(--accent-primary)] animate-pulse"></span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
               Offline Native TTS
             </span>
           </div>
@@ -399,8 +408,12 @@ export default function Home() {
               className="h-16 md:h-20 lg:h-24 w-auto object-contain select-none pointer-events-none"
             />
           </div>
-          <p className="text-sm md:text-base text-[#8888a8] max-w-md mx-auto">
+          <p className="text-sm md:text-base text-[var(--text-secondary)] max-w-md mx-auto">
             A premium browser-native Text to Speech tool. Simple, fast, and secure.
+          </p>
+          <br></br>
+          <p className="text-sm md:text-base text-[var(--text-secondary)] max-w-md mx-auto">
+            We recommend you to use Microsoft Edge or Google Chrome for the best experience, as they have the most robust support for Web Speech APIs and a wider selection of high-quality voices. Firefox , Brave and Safari also support basic functionality but may have limited voice options and features.
           </p>
         </header>
 
@@ -473,9 +486,9 @@ export default function Home() {
             <div className="control-group space-y-4">
               {/* Speed / Rate */}
               <div className="flex flex-col gap-1.5">
-                <div className="flex justify-between items-center text-xs text-[#8888a8]">
+                <div className="flex justify-between items-center text-xs text-[var(--text-secondary)]">
                   <span className="font-semibold uppercase tracking-wider">Speed</span>
-                  <span className="font-mono text-violet-300">{rate}x</span>
+                  <span className="font-mono text-[var(--accent-primary)]">{rate}x</span>
                 </div>
                 <input
                   type="range"
@@ -490,9 +503,9 @@ export default function Home() {
 
               {/* Pitch */}
               <div className="flex flex-col gap-1.5">
-                <div className="flex justify-between items-center text-xs text-[#8888a8]">
+                <div className="flex justify-between items-center text-xs text-[var(--text-secondary)]">
                   <span className="font-semibold uppercase tracking-wider">Pitch</span>
-                  <span className="font-mono text-violet-300">{pitch}x</span>
+                  <span className="font-mono text-[var(--accent-primary)]">{pitch}x</span>
                 </div>
                 <input
                   type="range"
@@ -526,9 +539,9 @@ export default function Home() {
 
             {/* Background mix level */}
             <div className="control-group flex flex-col justify-center gap-1.5">
-              <div className="flex justify-between items-center text-xs text-[#8888a8]">
+              <div className="flex justify-between items-center text-xs text-[var(--text-secondary)]">
                 <span className="font-semibold uppercase tracking-wider">Ambience Volume</span>
-                <span className="font-mono text-violet-300">{Math.round(ambientVolume * 100)}%</span>
+                <span className="font-mono text-[var(--accent-primary)]">{Math.round(ambientVolume * 100)}%</span>
               </div>
               <input
                 type="range"
@@ -586,7 +599,7 @@ export default function Home() {
 
               {/* Volume Slider */}
               <div className="flex items-center gap-2 ml-auto">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" className="text-[#8888a8]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" className="text-[var(--text-secondary)]">
                   <path d="M11.536 14.01A8.473 8.473 0 0 0 14 8c0-2.29-.904-4.37-2.368-5.91a.5.5 0 0 0-.736.676C12.222 4.13 13 5.97 13 8c0 2.03-.778 3.87-2.127 5.186a.5.5 0 0 0 .663.748zm-2.622-2.12a5.464 5.464 0 0 0 1.583-3.89c0-1.606-.67-3.057-1.745-4.082a.5.5 0 0 0-.687.727C8.93 5.516 9.5 6.69 9.5 8c0 1.31-.57 2.484-1.42 3.275a.5.5 0 0 0 .664.748zM6.293 1.155A.5.5 0 0 1 6.5 1.5v13a.5.5 0 0 1-.854.354L1.707 11H.5a.5.5 0 0 1-.5-.5v-5A.5.5 0 0 1 .5 5h1.207l3.939-3.939a.5.5 0 0 1 .586-.106z" />
                 </svg>
                 <input
@@ -618,7 +631,7 @@ export default function Home() {
                   {speechError && !isOverLimit && speechError}
                   {voices.length === 0 && !speechError && !isOverLimit && (
                     <>
-                      <strong>Troubleshooting Tip:</strong> No custom voices detected. Because Web Speech features are often blocked by browsers on unsecured non-localhost domains, please try using <a href="http://localhost:3000" className="underline font-semibold text-white">http://localhost:3000</a>. You can still test using the &ldquo;System Default Voice&rdquo; here.
+                      <strong>Troubleshooting Tip:</strong> No custom voices detected. Because Web Speech features are often blocked by browsers on unsecured non-localhost domains, please try using <a href="http://localhost:3000" className="underline font-semibold text-[var(--accent-primary)]">http://localhost:3000</a>. You can still test using the &ldquo;System Default Voice&rdquo; here.
                     </>
                   )}
                 </span>
@@ -627,10 +640,10 @@ export default function Home() {
 
             {/* Playback progress & visualization */}
             {isPlaying && (
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-3 animate-slide-in">
-                <div className="flex items-center justify-between text-xs text-[#8888a8]">
+              <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--card-border)] space-y-3 animate-slide-in">
+                <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
                   <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-ping"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] animate-ping"></span>
                     <span>Speaking...</span>
                   </div>
                   <div className="font-mono">
@@ -648,9 +661,9 @@ export default function Home() {
           </div>
 
           {/* DOWNLOAD & EXPORT CONTROL PANEL */}
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--card-border)] flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#8888a8]">Format:</label>
+              <label className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Format:</label>
               <select
                 value={selectedFormat}
                 onChange={(e) => setSelectedFormat(e.target.value as OutputFormat)}
@@ -692,15 +705,15 @@ export default function Home() {
         {history.length > 0 && (
           <div className="glass-card p-6 space-y-4">
             <div className="flex justify-between items-center">
-              <h2 className="text-lg font-bold tracking-tight text-white flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" className="text-violet-400">
+              <h2 className="text-lg font-bold tracking-tight text-[var(--text-primary)] flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" className="text-[var(--accent-primary)]">
                   <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022l-.074.997zm2.004.45a7.003 7.003 0 0 0-.985-.299l.16-.987c.38.062.749.161 1.099.297l-.274.99zm2.005 1.45a7.03 7.03 0 0 0-.796-.548l.492-.87c.33.186.64.4.927.64l-.623.778zm1.45 2.005a7.03 7.03 0 0 0-.548-.796l.778-.623c.24.287.454.597.64.927l-.87.492zm.45 2.004a7.003 7.003 0 0 0-.3-.985l.99-.273c.136.35.235.719.297 1.099l-.987.16zM8 15A7 7 0 1 1 8 1v1a6 6 0 1 0 0 12v1zm0-7v-3.5a.5.5 0 0 0-1 0V8a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8z" />
                 </svg>
                 <span>Recent Phrases</span>
               </h2>
               <button
                 onClick={handleClearHistory}
-                className="text-xs text-[#8888a8] hover:text-red-400 transition-colors"
+                className="text-xs text-[var(--text-secondary)] hover:text-red-400 transition-colors"
               >
                 Clear all
               </button>
@@ -713,10 +726,10 @@ export default function Home() {
                   onClick={() => handlePlayHistory(item.text, item.voiceName)}
                   className="history-item flex flex-col justify-between text-left group"
                 >
-                  <p className="text-sm font-medium line-clamp-2 text-[#e8e8f0] group-hover:text-violet-300 transition-colors">
+                  <p className="text-sm font-medium line-clamp-2 text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
                     &ldquo;{item.text}&rdquo;
                   </p>
-                  <div className="flex items-center justify-between mt-3 text-[10px] text-[#8888a8]">
+                  <div className="flex items-center justify-between mt-3 text-[10px] text-[var(--text-secondary)]">
                     <span>{item.voiceName}</span>
                     <span>{new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
@@ -745,7 +758,7 @@ export default function Home() {
       )}
 
       {/* Footer */}
-      <footer className="w-full text-center py-6 text-xs text-[#55556a] z-10 space-y-1">
+      <footer className="w-full text-center py-6 text-xs text-[var(--text-muted)] z-10 space-y-1">
         <p>&copy; {new Date().getFullYear()} VromeTTS. Powered by local browser engine.</p>
         <p>Your audio and text are processed fully on your machine — zero network calls.</p>
       </footer>

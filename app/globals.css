@@ -35,6 +35,11 @@
   --danger: #ef4444;
   --success: #22c55e;
   --warning: #f59e0b;
+
+  /* ─── Background Orbs ─── */
+  --orb-color-1: rgba(232, 168, 56, 0.15);
+  --orb-color-2: rgba(74, 158, 255, 0.12);
+  --orb-color-3: rgba(232, 168, 56, 0.08);
 }
 
 /* ─── Light Theme ──────────────────────────────────── */
@@ -57,6 +62,11 @@
   --danger: #dc2626;
   --success: #16a34a;
   --warning: #d97706;
+
+  /* ─── Background Orbs ─── */
+  --orb-color-1: rgba(67, 56, 202, 0.05);
+  --orb-color-2: rgba(217, 119, 6, 0.04);
+  --orb-color-3: rgba(99, 102, 241, 0.03);
 }
 
 /* ─── Tailwind v4 Theme Tokens ─────────────────────── */
